@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>HTML 批注 · 设置</title>
+    <style>
+      :root {
+        color-scheme: light;
+      }
+      body {
+        margin: 0;
+        padding: 32px 24px;
+        font: 14px/1.7 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+        color: #1f2937;
+        background: #fcfbf7;
+      }
+      main {
+        max-width: 560px;
+        margin: 0 auto;
+      }
+      h1 {
+        margin: 0 0 6px;
+        font-size: 20px;
+        font-weight: 600;
+      }
+      .hint {
+        margin: 0 0 24px;
+        color: #78716c;
+      }
+      .group {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 22px;
+      }
+      label.opt {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        padding: 14px 16px;
+        background: #ffffff;
+        border: 1px solid #ece6d4;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      label.opt:hover {
+        border-color: #e8c34a;
+      }
+      label.opt input {
+        margin: 4px 0 0;
+        accent-color: #e8c34a;
+      }
+      .opt-name {
+        font-weight: 600;
+        margin-bottom: 2px;
+      }
+      .opt-desc {
+        color: #78716c;
+        font-size: 13px;
+      }
+      .saved {
+        color: #16a34a;
+        font-size: 13px;
+        opacity: 0;
+        transition: opacity 0.15s ease;
+      }
+      .saved.show {
+        opacity: 1;
+      }
+      .note {
+        margin-top: 26px;
+        padding: 12px 16px;
+        background: #f5f2e6;
+        border-radius: 8px;
+        color: #57534e;
+        font-size: 13px;
+      }
+      code {
+        background: #fff;
+        border: 1px solid #ece6d4;
+        border-radius: 3px;
+        padding: 0 4px;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>批注生效范围</h1>
+      <p class="hint">决定插件在哪些页面上启用。关闭的页面不会出现批注把手，也不会读取或改写任何内容。</p>
+
+      <div class="group" id="group"></div>
+      <span class="saved" id="saved">已保存</span>
+
+      <div class="note">
+        批注内容保存在 HTML 文件里，不是浏览器本地存储。设置只是控制<strong>插件是否在页面上出现</strong>，
+        不影响已经写进文件的批注——别人打开文件照样能看到。
+      </div>
+    </main>
+
+    <script src="settings.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

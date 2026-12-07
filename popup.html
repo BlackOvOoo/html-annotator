@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>HTML 批注 · 设置</title>
+    <style>
+      :root {
+        color-scheme: light;
+      }
+      body {
+        margin: 0;
+        padding: 20px;
+        width: 320px;
+        font: 13px/1.6 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+        color: #1f2937;
+        background: #fcfbf7;
+      }
+      h1 {
+        margin: 0 0 4px;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .hint {
+        margin: 0 0 14px;
+        color: #78716c;
+        font-size: 12px;
+      }
+      .group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+      label.opt {
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+        padding: 9px 11px;
+        background: #ffffff;
+        border: 1px solid #ece6d4;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      label.opt:hover {
+        border-color: #e8c34a;
+      }
+      label.opt input {
+        margin: 3px 0 0;
+        accent-color: #e8c34a;
+      }
+      .opt-name {
+        font-weight: 600;
+      }
+      .opt-desc {
+        color: #78716c;
+        font-size: 12px;
+      }
+      .status {
+        padding: 8px 11px;
+        background: #f5f2e6;
+        border-radius: 6px;
+        color: #57534e;
+        font-size: 12px;
+      }
+      .status b {
+        color: #1f2937;
+      }
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 14px;
+      }
+      button {
+        appearance: none;
+        border: 1px solid #d8dde3;
+        background: #ffffff;
+        color: #374151;
+        padding: 5px 10px;
+        border-radius: 4px;
+        font: inherit;
+        font-size: 12px;
+        cursor: pointer;
+      }
+      button:hover {
+        border-color: #e8c34a;
+      }
+      .saved {
+        color: #16a34a;
+        font-size: 12px;
+        opacity: 0;
+        transition: opacity 0.15s ease;
+      }
+      .saved.show {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>批注生效范围</h1>
+    <p class="hint">关闭的页面不会出现批注把手，也不会读取或改写任何内容。</p>
+
+    <div class="group" id="group"></div>
+
+    <div class="status">当前页面：<b id="current">—</b></div>
+
+    <div class="actions">
+      <button type="button" id="options">更多设置</button>
+      <span class="saved" id="saved">已保存</span>
+    </div>
+
+    <script src="settings.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

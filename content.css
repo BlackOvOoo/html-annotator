@@ -1,0 +1,786 @@
+/* 批注样式全部挂在 #html-anno-root 下，类名前缀 html-anno- 避免和文档自带样式冲突。
+   字体与尺寸用系统默认，不引入外部字体，保证 file:// 离线可用。 */
+
+#html-anno-root {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: 300px;
+  z-index: 2147483600;
+  display: flex;
+  flex-direction: column;
+  background: #fcfbf7;
+  border-left: 1px solid #e8e2c8;
+  box-shadow: -2px 0 12px rgba(15, 23, 42, 0.06);
+  font: 14px/1.75 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  color: #1f2937;
+  transform: translateX(100%);
+  transition: transform 0.18s ease;
+  pointer-events: none;
+}
+
+#html-anno-root.html-anno-open {
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+/* 侧栏打开时正文让出宽度，避免盖住内容 */
+body.html-anno-panelled {
+  margin-right: 300px !important;
+  box-sizing: border-box;
+}
+
+/* ---------- 主体 ---------- */
+
+.html-anno-hl {
+  background: #fff3b0;
+  border-bottom: 1px solid #e8c34a;
+  border-radius: 2px;
+  padding: 0 1px;
+  cursor: pointer;
+}
+
+/* 悬停只加深一点，不能让高亮「消失」——闪一下就等于状态在跳 */
+.html-anno-hl:hover {
+  background: #ffe680;
+}
+
+.html-anno-hl--active {
+  background: #ffd45e;
+  outline: 1px solid #d69e00;
+}
+
+/* 定位失败时用虚线提示，不要假装定位成功 */
+.html-anno-hl--stale {
+  background: #ffe6e6;
+  border-bottom-style: dashed;
+  border-bottom-color: #d9534f;
+}
+
+/* ---------- 选区工具条 ---------- */
+
+#html-anno-tooltip {
+  position: absolute;
+  z-index: 2147483601;
+  display: none;
+  gap: 4px;
+  padding: 4px;
+  background: #1f2937;
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.24);
+  font: 13px/1 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+
+#html-anno-tooltip.html-anno-show {
+  display: flex;
+}
+
+#html-anno-tooltip button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #e5e7eb;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+#html-anno-tooltip button:hover {
+  background: #374151;
+  color: #ffffff;
+}
+
+/* ---------- 列表 ---------- */
+
+.html-anno-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 16px 10px;
+  border-bottom: 1px solid #e8e2c8;
+  flex: none;
+}
+
+/* 标题占满一整行，按钮组换到第二行，300px 里才放得下 */
+.html-anno-title {
+  flex: 1 0 100%;
+}
+
+/* 对齐写进文件的 <h2>批注（N）</h2> */
+.html-anno-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #78716c;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.html-anno-count {
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.html-anno-actions {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+
+.html-anno-btn {
+  appearance: none;
+  border: 1px solid #d8dde3;
+  background: #ffffff;
+  color: #374151;
+  padding: 4px 8px;
+  white-space: nowrap;
+  flex: none;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.html-anno-btn:hover {
+  background: #f3f4f6;
+  border-color: #c3cad3;
+}
+
+.html-anno-btn--primary {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.html-anno-btn--primary:hover {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+.html-anno-btn[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.html-anno-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 16px 32px;
+}
+
+.html-anno-empty {
+  color: #9ca3af;
+  text-align: center;
+  padding: 40px 16px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.html-anno-card {
+  border: 1px solid #ece6d4;
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  background: #ffffff;
+  cursor: pointer;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.html-anno-card:hover {
+  border-color: #d9cdae;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+}
+
+.html-anno-card--active {
+  border-color: #e8c34a;
+  box-shadow: 0 0 0 1px #e8c34a inset;
+}
+
+.html-anno-card--stale {
+  border-color: #f0c7c7;
+  background: #fffafa;
+}
+
+.html-anno-quote {
+  color: #78716c;
+  font-size: 12px;
+  border-left: 2px solid #e8c34a;
+  padding-left: 8px;
+  margin-bottom: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.html-anno-body {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* 两行：署名+日期一行，操作按钮单独一行。挤在一行必然把时间顶断。 */
+.html-anno-meta {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #a8a29e;
+  font-size: 11px;
+}
+
+.html-anno-meta-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.html-anno-meta-line .html-anno-time {
+  white-space: nowrap;
+}
+
+.html-anno-meta .html-anno-del {
+  margin-left: auto;
+  color: #9ca3af;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  padding: 0 2px;
+}
+
+.html-anno-meta .html-anno-del:hover {
+  color: #dc2626;
+}
+
+.html-anno-stale-tag {
+  color: #d9534f;
+}
+
+/* ---------- 编辑框 ---------- */
+
+.html-anno-editor {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #d8dde3;
+  border-radius: 4px;
+  padding: 6px 8px;
+  font: inherit;
+  resize: vertical;
+  min-height: 60px;
+  outline: none;
+}
+
+.html-anno-editor:focus {
+  border-color: #2563eb;
+}
+
+.html-anno-editor-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+/* ---------- 提示 ---------- */
+
+.html-anno-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 32px;
+  transform: translateX(-50%);
+  z-index: 2147483602;
+  background: #1f2937;
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font: 13px/1.5 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.3);
+  pointer-events: none;
+}
+
+/* ---------- 收起后的常驻把手 ---------- */
+
+#html-anno-handle {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%) translateX(100%);
+  z-index: 2147483599;
+  appearance: none;
+  border: 1px solid #dfe3e8;
+  border-right: 0;
+  border-radius: 6px 0 0 6px;
+  background: #ffffff;
+  color: #374151;
+  padding: 12px 7px;
+  writing-mode: vertical-rl;
+  letter-spacing: 2px;
+  font: 12px/1 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  box-shadow: -2px 0 8px rgba(15, 23, 42, 0.1);
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.12s ease;
+  pointer-events: none;
+}
+
+#html-anno-handle.html-anno-handle-show {
+  transform: translateY(-50%) translateX(0);
+  pointer-events: auto;
+}
+
+#html-anno-handle:hover {
+  background: #f3f4f6;
+}
+
+/* 有未保存改动时按钮变黄，提醒还没写回文件 */
+.html-anno-btn--dirty {
+  background: #f59e0b !important;
+  border-color: #f59e0b !important;
+  color: #ffffff !important;
+}
+
+.html-anno-btn--dirty:hover {
+  background: #d97706 !important;
+  border-color: #d97706 !important;
+}
+
+/* 编号徽标：与写进文件的 .__anno-num 完全一致 */
+.html-anno-num {
+  display: inline-block;
+  min-width: 18px;
+  height: 18px;
+  line-height: 18px;
+  text-align: center;
+  border-radius: 9px;
+  background: #e8c34a;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  margin-right: 6px;
+  vertical-align: 1px;
+}
+
+/* ---------- 元素批注 ---------- */
+
+/* 拾取模式下光标变成十字，提示当前在选元素 */
+html.html-anno-picking,
+html.html-anno-picking * {
+  cursor: crosshair !important;
+}
+
+#html-anno-hoverbox {
+  position: absolute;
+  z-index: 2147483598;
+  display: none;
+  pointer-events: none;
+  border: 2px solid #2563eb;
+  background: rgba(37, 99, 235, 0.08);
+  border-radius: 3px;
+  box-sizing: border-box;
+}
+
+/* outline 不占空间，不会让页面在加/删批注时抖动 */
+.html-anno-el {
+  outline: 2px dashed #e8c34a !important;
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.html-anno-el--active {
+  outline: 2px solid #d97706 !important;
+  outline-offset: 3px;
+}
+
+.html-anno-el-badge {
+  position: absolute;
+  top: -9px;
+  right: -9px;
+  z-index: 2147483599;
+  min-width: 18px;
+  height: 18px;
+  line-height: 18px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  text-align: center;
+  border-radius: 9px;
+  background: #e8c34a;
+  color: #ffffff;
+  font: 600 11px/18px -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+  pointer-events: none;
+  user-select: none;
+}
+
+.html-anno-el-badge--active {
+  background: #d97706;
+}
+
+.html-anno-btn--pick-on {
+  background: #2563eb !important;
+  border-color: #2563eb !important;
+  color: #ffffff !important;
+}
+
+/* ---------- 署名栏 ---------- */
+
+.html-anno-authorbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-bottom: 1px solid #e8e2c8;
+  flex: none;
+  font-size: 12px;
+  color: #78716c;
+}
+
+.html-anno-authorbar label {
+  white-space: nowrap;
+}
+
+.html-anno-author-input {
+  flex: 1;
+  min-width: 0;
+  appearance: none;
+  border: 1px solid #e2dcc8;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font: inherit;
+  color: #3f3f46;
+  background: #ffffff;
+  outline: none;
+}
+
+.html-anno-author-input:focus {
+  border-color: #e8c34a;
+}
+
+/* ---------- 卡片操作区 ---------- */
+
+/* 操作按钮平时收起来：一排小字挤在时间后面最容易换行、最难看。
+   悬停或聚焦卡片时再浮出来，不占版式。 */
+.html-anno-ops {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-wrap: wrap;
+}
+
+.html-anno-op {
+  appearance: none;
+  position: relative;
+  z-index: 1;
+  border: 0;
+  background: none;
+  color: #a8a29e;
+  font: inherit;
+  font-size: 11px;
+  line-height: 1;
+  padding: 3px 5px;
+  border-radius: 4px;
+  white-space: nowrap;
+  flex: none;
+  cursor: pointer;
+}
+
+.html-anno-op:hover {
+  color: #57534e;
+  background: #f2eee1;
+}
+
+.html-anno-del:hover {
+  color: #dc2626 !important;
+}
+
+.html-anno-author {
+  color: #78716c;
+  font-weight: 500;
+}
+
+.html-anno-author::after {
+  content: "·";
+  margin-left: 6px;
+  color: #d6d3d1;
+}
+
+/* ---------- 侧栏拖到左侧 ---------- */
+
+#html-anno-root.html-anno-side-left {
+  inset: auto auto 0 0;
+  border-left: 0;
+  border-right: 1px solid #e8e2c8;
+  box-shadow: 2px 0 12px rgba(15, 23, 42, 0.06);
+  transform: translateX(-100%);
+}
+
+#html-anno-root.html-anno-side-left.html-anno-open {
+  transform: translateX(0);
+}
+
+body.html-anno-panelled-left {
+  margin-left: 300px !important;
+  margin-right: 0 !important;
+  box-sizing: border-box;
+}
+
+/* 头部可拖动：给个抓手光标 */
+.html-anno-head--draggable {
+  cursor: grab;
+  user-select: none;
+}
+
+.html-anno-head--draggable:active {
+  cursor: grabbing;
+}
+
+/* ---------- 颜色 ---------- */
+
+.html-anno-hl--red {
+  background: #ffd9d9 !important;
+  border-bottom-color: #dc2626 !important;
+}
+
+.html-anno-hl--green {
+  background: #d7f5dd !important;
+  border-bottom-color: #16a34a !important;
+}
+
+.html-anno-hl--blue {
+  background: #dbeafe !important;
+  border-bottom-color: #2563eb !important;
+}
+
+/* 模糊定位：用虚点线告诉用户"位置是推断的" */
+.html-anno-hl--fuzzy {
+  border-bottom-style: dashed !important;
+}
+
+.html-anno-el--red {
+  outline-color: #dc2626 !important;
+}
+
+.html-anno-el--green {
+  outline-color: #16a34a !important;
+}
+
+.html-anno-el--blue {
+  outline-color: #2563eb !important;
+}
+
+.html-anno-el--fuzzy {
+  outline-style: dotted !important;
+}
+
+/* ---------- 颜色选择器 ---------- */
+
+.html-anno-colors {
+  display: flex;
+  gap: 6px;
+  margin: 6px 0 2px;
+}
+
+.html-anno-color {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.1s ease, border-color 0.1s ease;
+}
+
+.html-anno-color:hover {
+  transform: scale(1.12);
+}
+
+.html-anno-color--on {
+  border-color: #1f2937;
+}
+
+.html-anno-color[data-color="yellow"] { background: #e8c34a; }
+.html-anno-color[data-color="red"] { background: #dc2626; }
+.html-anno-color[data-color="green"] { background: #16a34a; }
+.html-anno-color[data-color="blue"] { background: #2563eb; }
+
+/* ---------- 卡片颜色条与状态 ---------- */
+
+.html-anno-card {
+  border-left-width: 3px;
+  border-left-style: solid;
+}
+
+.html-anno-card--yellow { border-left-color: #e8c34a; }
+.html-anno-card--red { border-left-color: #dc2626; }
+.html-anno-card--green { border-left-color: #16a34a; }
+.html-anno-card--blue { border-left-color: #2563eb; }
+
+.html-anno-card--resolved {
+  opacity: 0.62;
+}
+
+.html-anno-card--resolved .html-anno-body {
+  text-decoration: line-through;
+  text-decoration-color: #c8c2b4;
+}
+
+.html-anno-card--fuzzy {
+  border-left-style: dashed;
+}
+
+.html-anno-tag {
+  font-size: 11px;
+  padding: 0 5px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.html-anno-tag--stale {
+  color: #dc2626;
+  background: #fdeaea;
+}
+
+.html-anno-tag--fuzzy {
+  color: #b45309;
+  background: #fef3c7;
+}
+
+/* ---------- 筛选栏 ---------- */
+
+.html-anno-filterbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-bottom: 1px solid #e8e2c8;
+  flex: none;
+}
+
+/* 三个筛选键做成一个分段控件，不再是一排散开的胶囊 */
+.html-anno-seg {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #e8e2c8;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.html-anno-filter {
+  appearance: none;
+  border: 0;
+  border-right: 1px solid #e8e2c8;
+  background: none;
+  color: #78716c;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1;
+  padding: 6px 10px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.html-anno-filter:last-child {
+  border-right: 0;
+}
+
+.html-anno-filter:hover {
+  background: #f7f3e6;
+}
+
+.html-anno-filter--on {
+  background: #e8c34a;
+  color: #ffffff;
+}
+
+.html-anno-filter-gap {
+  flex: 1;
+}
+
+/* 复制按钮：收成单个图标式按钮，别和筛选键挤在一行 */
+.html-anno-copy {
+  font-size: 12px;
+  color: #78716c;
+  border: 1px solid #e8e2c8;
+  background: #ffffff;
+  padding: 5px 10px;
+  border-radius: 6px;
+  line-height: 1;
+}
+
+.html-anno-copy:hover {
+  color: #1f2937;
+  border-color: #e8c34a;
+  background: #f7f3e6;
+}
+
+/* ---------- 回复 ---------- */
+
+.html-anno-replies {
+  margin: 6px 0 2px;
+}
+
+.html-anno-reply-item {
+  border-left: 2px solid #e8e2c8;
+  padding: 2px 0 2px 8px;
+  margin-bottom: 6px;
+}
+
+.html-anno-reply-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #a8a29e;
+}
+
+.html-anno-reply-body {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 12px;
+  color: #57534e;
+}
+
+.html-anno-reply-editor {
+  margin-top: 6px;
+}
+
+/* ---------- 正文到侧栏的连线 ---------- */
+
+#html-anno-connectors {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2147483500;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.html-anno-connector {
+  fill: none;
+  stroke: #d9cdae;
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  opacity: 0.75;
+}
+
+.html-anno-connector:hover {
+  stroke: #e8c34a;
+}
+
+.html-anno-connector-dot {
+  fill: #e8c34a;
+  opacity: 0.85;
+}
+
+/* 预览态：编辑中、还没提交的批注，稍微淡一点以示区别 */
+.html-anno-hl--preview {
+  opacity: 0.78;
+}

@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "HTML 批注",
+  "version": "0.2.0",
+  "description": "给 HTML 文档加批注，批注直接写进文件，发给别人打开就能看到，不用装插件。",
+  "permissions": [
+    "storage",
+    "downloads",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "file:///*",
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "HTML 批注",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "toggle-panel": {
+      "suggested_key": {
+        "default": "Alt+Shift+A"
+      },
+      "description": "打开/关闭批注侧栏"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "icons/*.png",
+        "content.css",
+        "anchor.js",
+        "element.js",
+        "save-file.js",
+        "content.js"
+      ],
+      "matches": [
+        "file:///*",
+        "http://*/*",
+        "https://*/*"
+      ]
+    }
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  }
+}
