@@ -1,5 +1,7 @@
 # HTML 批注扩展
 
+**中文** | [English](README.en.md)
+
 给 HTML 文档加批注，**批注直接写进文件本身**，发给别人打开就能看到——不用装插件，不用 localStorage，不用服务器。
 
 像一个能写进 Markdown / HTML 里的 Word 批注。
@@ -36,9 +38,12 @@
 
 ## 安装
 
-1. Chrome 打开 `chrome://extensions/`
-2. 右上角打开「开发者模式」
-3. 点「加载已解压的扩展程序」，选本目录
+1. 到 [Releases](https://github.com/BlackOvOoo/html-annotator/releases) 下载 `html-annotator-vX.Y.Z.zip` 并解压
+2. Chrome 打开 `chrome://extensions/`
+3. 右上角打开「开发者模式」
+4. 点「加载已解压的扩展程序」，选解压出来的目录
+
+> 不上架 Chrome 应用商店，直接取 Releases 里的包。
 
 ## 生效范围
 
@@ -156,6 +161,8 @@
 | `content.js` | 选区、侧栏、高亮、跳转、保存 |
 | `content.css` | 全部样式，类名 `html-anno-` 前缀隔离 |
 | `background.js` | 图标点击 → 转发到页面 |
+| `settings.js` | 生效范围设置，弹窗/设置页/内容脚本共用 |
+| `popup.*` / `options.*` | 范围选择弹窗与完整设置页 |
 | `make_icons.py` | 生成图标（改图标时重跑） |
 
 ## 已知边界
@@ -164,6 +171,7 @@
 - 只处理主框架，iframe 内容不批注
 - 元素批注对「大容器」做了排除（超过视口 85% 面积），点不到整页
 - 页面结构大改后元素批注可能失配，会标红提示
+- 扩展界面目前只有中文（批注内容本身不受影响，英文用户照样能看文件里的批注）
 
 ## 和同类工具的区别
 
