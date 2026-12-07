@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "HTML 批注",
-  "version": "1.0.0",
-  "description": "给 HTML 文档加批注，批注直接写进文件本身，发给别人打开就能看到，不用装插件 / Annotate HTML and write comments into the file itself.",
+  "name": "__MSG_extName__",
+  "version": "1.1.0",
+  "description": "__MSG_extDescription__",
   "permissions": [
     "storage",
     "downloads",
@@ -18,7 +18,7 @@
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "HTML 批注",
+    "default_title": "__MSG_actionTitle__",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon16.png",
@@ -42,6 +42,7 @@
   "web_accessible_resources": [
     {
       "resources": [
+        "i18n.js",
         "icons/*.png",
         "content.css",
         "anchor.js",
@@ -59,5 +60,6 @@
   "options_ui": {
     "page": "options.html",
     "open_in_tab": true
-  }
+  },
+  "default_locale": "zh_CN"
 }

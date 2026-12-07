@@ -1,0 +1,376 @@
+{
+  "extName": {
+    "message": "HTML Annotator",
+    "description": "Extension name shown in the toolbar and on chrome://extensions"
+  },
+  "extDescription": {
+    "message": "Annotate HTML documents and write the comments straight into the file itself — send it to anyone and they see the annotations without installing anything.",
+    "description": "Extension description shown on chrome://extensions"
+  },
+  "actionTitle": {
+    "message": "HTML Annotator",
+    "description": "Tooltip of the toolbar icon"
+  },
+  "handleLabel": {
+    "message": "Notes",
+    "description": "Text on the vertical handle pinned to the page edge when the sidebar is collapsed; kept to a single word because the handle is narrow"
+  },
+  "handleTitle": {
+    "message": "Open annotations (Alt+Shift+A)",
+    "description": "Tooltip of the vertical handle"
+  },
+  "panelTitleCount": {
+    "message": "Notes ($COUNT$)",
+    "description": "Sidebar title including the total number of annotations",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "panelTitleFiltered": {
+    "message": "Notes ($SHOWN$/$TOTAL$)",
+    "description": "Sidebar title when a filter hides some annotations",
+    "placeholders": {
+      "shown": {
+        "content": "$1",
+        "example": "2"
+      },
+      "total": {
+        "content": "$2",
+        "example": "5"
+      }
+    }
+  },
+  "btnPick": {
+    "message": "Pick",
+    "description": "Button that starts element picking"
+  },
+  "btnPickTitle": {
+    "message": "Click a page element to annotate it",
+    "description": "Tooltip of the pick button"
+  },
+  "btnSave": {
+    "message": "Save to file",
+    "description": "Button that writes annotations back into the HTML file"
+  },
+  "btnSaveDirty": {
+    "message": "Save to file •",
+    "description": "Save button label when there are unsaved changes"
+  },
+  "btnSaveDirtyTitle": {
+    "message": "Unsaved annotations — click to write them into the HTML",
+    "description": "Tooltip of the save button when dirty"
+  },
+  "btnClose": {
+    "message": "Collapse",
+    "description": "Button that collapses the sidebar"
+  },
+  "authorLabel": {
+    "message": "Name",
+    "description": "Label of the author name input"
+  },
+  "authorPlaceholder": {
+    "message": "Leave empty to stay anonymous",
+    "description": "Placeholder of the author name input"
+  },
+  "filterAll": {
+    "message": "All",
+    "description": "Filter: show all annotations"
+  },
+  "filterOpen": {
+    "message": "Open",
+    "description": "Filter: show open annotations only"
+  },
+  "filterResolved": {
+    "message": "Resolved",
+    "description": "Filter: show resolved annotations only"
+  },
+  "btnCopy": {
+    "message": "Copy",
+    "description": "Button that copies all annotations as Markdown"
+  },
+  "btnCopyTitle": {
+    "message": "Copy every annotation as Markdown",
+    "description": "Tooltip of the copy button"
+  },
+  "emptyHint": {
+    "message": "Select body text, then click \"Note\" to add an annotation",
+    "description": "Hint shown when there are no annotations at all"
+  },
+  "emptyOpen": {
+    "message": "No open annotations",
+    "description": "Empty state under the open filter"
+  },
+  "emptyResolved": {
+    "message": "No resolved annotations",
+    "description": "Empty state under the resolved filter"
+  },
+  "listError": {
+    "message": "Failed to render the sidebar: $MESSAGE$",
+    "description": "Shown when rendering the annotation list throws",
+    "placeholders": {
+      "message": {
+        "content": "$1",
+        "example": "TypeError: ..."
+      }
+    }
+  },
+  "tagStale": {
+    "message": "Anchor lost",
+    "description": "Badge on an annotation whose anchor can no longer be found"
+  },
+  "tagFuzzy": {
+    "message": "Approximate match",
+    "description": "Badge on an annotation that was matched fuzzily"
+  },
+  "opLocate": {
+    "message": "Relocate",
+    "description": "Button that lets the user point at a new anchor"
+  },
+  "opLocateTitle": {
+    "message": "Point at the new location",
+    "description": "Tooltip of the relocate button"
+  },
+  "opReply": {
+    "message": "Reply",
+    "description": "Button that opens the reply editor"
+  },
+  "opReplyTitle": {
+    "message": "Reply",
+    "description": "Tooltip of the reply button"
+  },
+  "opResolve": {
+    "message": "Resolve",
+    "description": "Button that marks an annotation as resolved"
+  },
+  "opReopen": {
+    "message": "Reopen",
+    "description": "Button that reopens a resolved annotation"
+  },
+  "opResolveTitle": {
+    "message": "Toggle open/resolved",
+    "description": "Tooltip of the resolve/reopen button"
+  },
+  "opEdit": {
+    "message": "Edit",
+    "description": "Button that edits an annotation in place"
+  },
+  "opEditTitle": {
+    "message": "Edit",
+    "description": "Tooltip of the edit button"
+  },
+  "opDelete": {
+    "message": "Delete",
+    "description": "Button that deletes an annotation"
+  },
+  "opDeleteTitle": {
+    "message": "Delete",
+    "description": "Tooltip of the delete button"
+  },
+  "editorNewPlaceholder": {
+    "message": "Write something… (Ctrl+Enter to save)",
+    "description": "Placeholder of the new-annotation editor"
+  },
+  "editorReplyPlaceholder": {
+    "message": "Reply… (Ctrl+Enter to save)",
+    "description": "Placeholder of the reply editor"
+  },
+  "btnCancel": {
+    "message": "Cancel",
+    "description": "Generic cancel button"
+  },
+  "btnConfirm": {
+    "message": "OK",
+    "description": "Generic confirm button"
+  },
+  "colorYellow": {
+    "message": "General",
+    "description": "Color label: general note"
+  },
+  "colorRed": {
+    "message": "Must fix",
+    "description": "Color label: must fix"
+  },
+  "colorGreen": {
+    "message": "Confirmed",
+    "description": "Color label: confirmed"
+  },
+  "colorBlue": {
+    "message": "Question",
+    "description": "Color label: question"
+  },
+  "toastPicking": {
+    "message": "Element picking is active — click \"Pick\" to exit first",
+    "description": "Toast shown when the user starts a text annotation while element picking is active"
+  },
+  "toastTextNotAllowed": {
+    "message": "This text cannot be annotated",
+    "description": "Toast shown when the selection cannot be anchored"
+  },
+  "toastRelocated": {
+    "message": "Relocated",
+    "description": "Toast shown after a successful manual relocate"
+  },
+  "toastAnchorLost": {
+    "message": "This annotation's anchor can no longer be found in the text",
+    "description": "Toast shown when the anchor is gone"
+  },
+  "toastElementNotAllowed": {
+    "message": "This element cannot be annotated",
+    "description": "Toast shown when the picked element cannot be annotated"
+  },
+  "toastDeleted": {
+    "message": "Deleted — remember to save to file",
+    "description": "Toast shown after deleting an annotation"
+  },
+  "toastNoAnnotations": {
+    "message": "No annotations yet",
+    "description": "Toast shown when copying with no annotations"
+  },
+  "toastCopied": {
+    "message": "Copied to clipboard",
+    "description": "Toast shown after copying as Markdown"
+  },
+  "toastCopyFailed": {
+    "message": "Copy failed — please select the text manually",
+    "description": "Toast shown when the clipboard write fails"
+  },
+  "toastDraftRestored": {
+    "message": "Restored unsaved annotations",
+    "description": "Informational toast shown when a draft was restored"
+  },
+  "mdTitle": {
+    "message": "## Annotations ($COUNT$)",
+    "description": "Heading of the Markdown export; this text lands in the user's document",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "mdResolved": {
+    "message": "Resolved",
+    "description": "Status label used in the Markdown export"
+  },
+  "mdOpen": {
+    "message": "Open",
+    "description": "Status label used in the Markdown export"
+  },
+  "mdAnonymous": {
+    "message": "Anonymous",
+    "description": "Author placeholder used in the Markdown export"
+  },
+  "popupScopeTitle": {
+    "message": "Where annotations apply",
+    "description": "Title of the toolbar popup"
+  },
+  "popupScopeHint": {
+    "message": "Pages that are switched off show no handle and are never read or modified.",
+    "description": "Subtitle of the toolbar popup"
+  },
+  "scopeAll": {
+    "message": "All pages",
+    "description": "Scope option: all pages"
+  },
+  "scopeAllDesc": {
+    "message": "Local HTML, http and https pages can all be annotated",
+    "description": "Description of the all-pages scope"
+  },
+  "scopeLocal": {
+    "message": "Local files only",
+    "description": "Scope option: local files only"
+  },
+  "scopeLocalDesc": {
+    "message": "Only HTML opened via file://",
+    "description": "Description of the local-only scope"
+  },
+  "scopeWeb": {
+    "message": "Web addresses only",
+    "description": "Scope option: web addresses only"
+  },
+  "scopeWebDesc": {
+    "message": "Only http / https pages",
+    "description": "Description of the web-only scope"
+  },
+  "popupCurrent": {
+    "message": "Current page: $PAGE$",
+    "description": "Label above the current-tab status line",
+    "placeholders": {
+      "page": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "popupEnabled": {
+    "message": "annotations on",
+    "description": "Status suffix: this page can be annotated"
+  },
+  "popupDisabled": {
+    "message": "annotations off",
+    "description": "Status suffix: annotation is disabled here"
+  },
+  "popupLocalFile": {
+    "message": "local file",
+    "description": "Shown instead of a hostname for file:// pages"
+  },
+  "btnOptions": {
+    "message": "More settings",
+    "description": "Button that opens the full options page"
+  },
+  "statusSaved": {
+    "message": "Saved",
+    "description": "Transient confirmation after changing a setting"
+  },
+  "optionsTitle": {
+    "message": "HTML Annotator · Settings",
+    "description": "Title of the options page"
+  },
+  "optionsHeading": {
+    "message": "Where annotations apply",
+    "description": "Heading of the options page"
+  },
+  "optionsHint": {
+    "message": "Choose which pages the extension is active on. Pages that are switched off show no handle and are never read or modified.",
+    "description": "Intro text of the options page"
+  },
+  "optionsNote": {
+    "message": "Annotations are stored in the HTML file itself, not in browser storage. This switch only controls whether the extension appears on a page — it does not affect annotations already written into the file, which anyone can still see.",
+    "description": "Explanatory note at the bottom of the options page"
+  },
+  "toastPickText": {
+    "message": "Select the text again and release the mouse",
+    "description": "Toast shown when relocating — asks the user to select the target text again"
+  },
+  "toastNoSelection": {
+    "message": "Nothing selected — cancelled",
+    "description": "Toast shown when a selection was expected but nothing was selected"
+  },
+  "toastPickMode": {
+    "message": "Click a page element to annotate it — click \"Pick\" again to cancel",
+    "description": "Toast shown when element picking mode starts"
+  },
+  "toastSelectFirst": {
+    "message": "Select some text first",
+    "description": "Toast shown when the user annotates without selecting anything"
+  },
+  "toastBodyOnly": {
+    "message": "Only body text can be annotated",
+    "description": "Toast shown when the selection is not body text"
+  },
+  "toastAdded": {
+    "message": "Added — click \"Save to file\" to write it into the HTML",
+    "description": "Toast shown after adding an annotation"
+  },
+  "popupCurrentLabel": {
+    "message": "Current page: ",
+    "description": "Label before the current page status in the popup"
+  },
+  "popupScopeHeading": {
+    "message": "Where annotations apply",
+    "description": "Heading of the toolbar popup"
+  }
+}

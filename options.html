@@ -2,7 +2,7 @@
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
-    <title>HTML 批注 · 设置</title>
+    <title data-i18n="optionsTitle"></title>
     <style>
       :root {
         color-scheme: light;
@@ -86,19 +86,17 @@
   </head>
   <body>
     <main>
-      <h1>批注生效范围</h1>
-      <p class="hint">决定插件在哪些页面上启用。关闭的页面不会出现批注把手，也不会读取或改写任何内容。</p>
+      <h1 data-i18n="optionsHeading"></h1>
+      <p class="hint" data-i18n="optionsHint"></p>
 
       <div class="group" id="group"></div>
-      <span class="saved" id="saved">已保存</span>
+      <span class="saved" id="saved" data-i18n="statusSaved"></span>
 
-      <div class="note">
-        批注内容保存在 HTML 文件里，不是浏览器本地存储。设置只是控制<strong>插件是否在页面上出现</strong>，
-        不影响已经写进文件的批注——别人打开文件照样能看到。
-      </div>
+      <div class="note" data-i18n="optionsNote"></div>
     </main>
 
+    <script src="i18n.js?v=2"></script>
     <script src="settings.js"></script>
-    <script src="options.js"></script>
+    <script src="options.js?v=2"></script>
   </body>
 </html>

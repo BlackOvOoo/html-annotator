@@ -7,24 +7,20 @@
 (function (root) {
   const SETTINGS_KEY = "html-anno-settings";
 
-  /** 三种生效范围 */
+  /** 取翻译；i18n.js 没加载时退回 key（这里只会出现在界面上，不影响逻辑）。 */
+  const t = (root.HtmlAnnoI18n && root.HtmlAnnoI18n.t) || ((key) => key);
+
+  /** 三种生效范围。文案走 chrome.i18n，标签在渲染时取。 */
   const SCOPES = [
-    {
-      key: "all",
-      label: "所有网页",
-      desc: "本地 HTML、http、https 页面都能批注",
-    },
-    {
-      key: "local",
-      label: "仅本地文件",
-      desc: "只对 file:// 打开的 HTML 生效",
-    },
-    {
-      key: "web",
-      label: "仅网络地址",
-      desc: "只对 http / https 页面生效",
-    },
+    { key: "all", labelKey: "scopeAll", descKey: "scopeAllDesc" },
+    { key: "local", labelKey: "scopeLocal", descKey: "scopeLocalDesc" },
+    { key: "web", labelKey: "scopeWeb", descKey: "scopeWebDesc" },
   ];
+
+  /** 取某个范围的本地化标签和说明。 */
+  function scopeText(scope) {
+    return { label: t(scope.labelKey), desc: t(scope.descKey) };
+  }
 
   const DEFAULT_SETTINGS = { scope: "all" };
 
@@ -68,6 +64,7 @@
   root.HtmlAnnoSettings = {
     SETTINGS_KEY,
     SCOPES,
+    scopeText,
     DEFAULT_SETTINGS,
     normalizeSettings,
     allowsUrl,

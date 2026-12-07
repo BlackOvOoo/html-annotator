@@ -10,6 +10,8 @@
   const savedEl = document.getElementById("saved");
   const currentEl = document.getElementById("current");
 
+  const t = self.HtmlAnnoI18n ? self.HtmlAnnoI18n.t : (k) => k;
+
   let settings = await api.readSettings();
 
   /** 渲染三个选项。 */
@@ -29,10 +31,11 @@
       const text = document.createElement("div");
       const name = document.createElement("div");
       name.className = "opt-name";
-      name.textContent = scope.label;
+      const copy = api.scopeText(scope);
+      name.textContent = copy.label;
       const desc = document.createElement("div");
       desc.className = "opt-desc";
-      desc.textContent = scope.desc;
+      desc.textContent = copy.desc;
       text.appendChild(name);
       text.appendChild(desc);
 
@@ -74,13 +77,15 @@
       return;
     }
     const allowed = api.allowsUrl(settings, url);
-    currentEl.textContent = `${shortUrl(url)}（${allowed ? "可批注" : "已关闭"}）`;
+    currentEl.textContent = `${shortUrl(url)} · ${t(allowed ? "popupEnabled" : "popupDisabled")}`;
   }
 
   function shortUrl(url) {
     try {
       const u = new URL(url);
-      if (u.protocol === "file:") return "本地文件";
+      if (u.protocol === "file:") {
+        return self.HtmlAnnoI18n ? self.HtmlAnnoI18n.t("popupLocalFile") : "file://";
+      }
       return u.host || url;
     } catch (err) {
       return url;

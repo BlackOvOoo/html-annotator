@@ -187,7 +187,7 @@
     // 有批注时在把手上标个数字，提示「这里有几条」。
     if (handleEl) {
       handleEl.classList.add("html-anno-handle-show");
-      handleEl.textContent = annotations.length ? `批注 ${annotations.length}` : "批注";
+      handleEl.textContent = handleLabel();
     }
   }
 
@@ -603,7 +603,23 @@
     clearTimeout(textSettleTimer);
   }
 
+  /* ------------------------------------------------------------------ i18n */
+
+  /** 取翻译；i18n.js 没加载时退回 key，保证脚本仍能跑。 */
+  const t =
+    (window.HtmlAnnoI18n && window.HtmlAnnoI18n.t) ||
+    ((key) => key);
+
   /* ---------------------------------------------------------------- 侧栏 */
+
+  /**
+   * 把手上的文字。窄条放不下整句，只取第一个词，
+   * 有批注时后缀数量（「批注 3」/「Notes 3」）。
+   */
+  function handleLabel() {
+    const word = String(t("handleLabel")).split(" ")[0];
+    return annotations.length ? `${word} ${annotations.length}` : word;
+  }
 
   function buildPanel() {
     panelEl = document.createElement("div");
@@ -612,23 +628,23 @@
       <div class="html-anno-head">
         <strong class="html-anno-title"></strong>
         <span class="html-anno-actions">
-          <button type="button" class="html-anno-btn" data-act="pick" title="点选页面元素加批注">拾取</button>
-          <button type="button" class="html-anno-btn html-anno-btn--primary" data-act="save">保存到文件</button>
-          <button type="button" class="html-anno-btn" data-act="close">收起</button>
+          <button type="button" class="html-anno-btn" data-act="pick" title="${t('btnPickTitle')}">${t('btnPick')}</button>
+          <button type="button" class="html-anno-btn html-anno-btn--primary" data-act="save">${t('btnSave')}</button>
+          <button type="button" class="html-anno-btn" data-act="close">${t('btnClose')}</button>
         </span>
       </div>
       <div class="html-anno-authorbar">
-        <label>署名</label>
-        <input type="text" class="html-anno-author-input" placeholder="留空则不署名" maxlength="40" />
+        <label>${t('authorLabel')}</label>
+        <input type="text" class="html-anno-author-input" placeholder="${t('authorPlaceholder')}" maxlength="40" />
       </div>
       <div class="html-anno-filterbar">
         <span class="html-anno-seg">
-          <button type="button" class="html-anno-filter" data-filter="all">全部</button>
-          <button type="button" class="html-anno-filter" data-filter="open">未处理</button>
-          <button type="button" class="html-anno-filter" data-filter="resolved">已处理</button>
+          <button type="button" class="html-anno-filter" data-filter="all">${t('filterAll')}</button>
+          <button type="button" class="html-anno-filter" data-filter="open">${t('filterOpen')}</button>
+          <button type="button" class="html-anno-filter" data-filter="resolved">${t('filterResolved')}</button>
         </span>
         <span class="html-anno-filter-gap"></span>
-        <button type="button" class="html-anno-op html-anno-copy" title="把全部批注复制成 Markdown">复制</button>
+        <button type="button" class="html-anno-op html-anno-copy" title="${t('btnCopyTitle')}">${t('btnCopy')}</button>
       </div>
       <div class="html-anno-list"></div>
     `;
@@ -636,8 +652,8 @@
     handleEl = document.createElement("button");
     handleEl.type = "button";
     handleEl.id = "html-anno-handle";
-    handleEl.title = "打开批注（Alt+Shift+A）";
-    handleEl.textContent = "批注";
+    handleEl.title = t("handleTitle");
+    handleEl.textContent = handleLabel();
     handleEl.addEventListener("click", () => openPanel());
     initDrag();
     document.documentElement.appendChild(handleEl);
@@ -750,7 +766,7 @@
     document.body.classList.remove("html-anno-panelled");
     removeConnectors();
     if (handleEl) {
-      handleEl.textContent = annotations.length ? `批注 ${annotations.length}` : "批注";
+      handleEl.textContent = handleLabel();
       handleEl.classList.add("html-anno-handle-show");
     }
   }
@@ -762,7 +778,7 @@
     } catch (err) {
       // 渲染出错不能把整个列表变空，至少把错误说出来
       console.error("[html-anno] 侧栏渲染失败", err);
-      listEl.textContent = "侧栏渲染出错：" + (err && err.message ? err.message : err);
+      listEl.textContent = t("listError", err && err.message ? err.message : String(err));
     }
   }
 
@@ -778,15 +794,13 @@
     const titleEl = panelEl.querySelector(".html-anno-title");
     if (titleEl) {
       titleEl.textContent = filterStatus === "all"
-        ? `批注（${annotations.length}）`
-        : `批注（${shown.length}/${annotations.length}）`;
+        ? t("panelTitleCount", annotations.length)
+        : t("panelTitleFiltered", shown.length, annotations.length);
     }
 
     if (!annotations.length) {
       listEl.innerHTML = `
-        <div class="html-anno-empty">
-          选中正文文字后点「批注」<br />即可添加一条批注
-        </div>`;
+        <div class="html-anno-empty">${t("emptyHint")}</div>`;
       return;
     }
 
@@ -794,7 +808,7 @@
     if (!shown.length && annotations.length) {
       const empty = document.createElement("div");
       empty.className = "html-anno-empty";
-      empty.textContent = filterStatus === "open" ? "没有未处理的批注" : "没有已处理的批注";
+      empty.textContent = filterStatus === "open" ? t("emptyOpen") : t("emptyResolved");
       listEl.appendChild(empty);
       styleSaveButton();
       return;
@@ -815,9 +829,9 @@
       if (mark.quality === "fuzzy") card.classList.add("html-anno-card--fuzzy");
 
       const statusTag = mark.stale
-        ? '<span class="html-anno-tag html-anno-tag--stale">定位失败</span>'
+        ? `<span class="html-anno-tag html-anno-tag--stale">${t("tagStale")}</span>`
         : mark.quality === "fuzzy"
-          ? '<span class="html-anno-tag html-anno-tag--fuzzy">位置可能不准</span>'
+          ? `<span class="html-anno-tag html-anno-tag--fuzzy">${t("tagFuzzy")}</span>`
           : "";
 
       card.innerHTML = `
@@ -831,15 +845,15 @@
             ${statusTag}
           </div>
           <span class="html-anno-ops">
-            ${mark.stale ? '<button type="button" class="html-anno-op html-anno-locate" title="手动指定位置">重新定位</button>' : ""}
-            <button type="button" class="html-anno-op html-anno-reply" title="回复">回复</button>
-            <button type="button" class="html-anno-op html-anno-toggle" title="切换处理状态"></button>
-            <button type="button" class="html-anno-op html-anno-edit" title="编辑">编辑</button>
-            <button type="button" class="html-anno-op html-anno-del" title="删除">删除</button>
+            ${mark.stale ? `<button type="button" class="html-anno-op html-anno-locate" title="${t("opLocateTitle")}">${t("opLocate")}</button>` : ""}
+            <button type="button" class="html-anno-op html-anno-reply" title="${t('opReplyTitle')}">${t('opReply')}</button>
+            <button type="button" class="html-anno-op html-anno-toggle" title="${t('opResolveTitle')}"></button>
+            <button type="button" class="html-anno-op html-anno-edit" title="${t('opEditTitle')}">${t('opEdit')}</button>
+            <button type="button" class="html-anno-op html-anno-del" title="${t('opDeleteTitle')}">${t('opDelete')}</button>
           </span>
         </div>
       `;
-      card.querySelector(".html-anno-toggle").textContent = resolvedStatus ? "重开" : "已处理";
+      card.querySelector(".html-anno-toggle").textContent = t(resolvedStatus ? "opReopen" : "opResolve");
       renderReplies(card, anno, resolvedStatus);
       // 批注内容用 textContent 赋值，绝不拼 HTML
       card.querySelector(".html-anno-quote").textContent = anchorKind(anno.anchor) === "element"
@@ -897,29 +911,29 @@
   /** 把全部批注导出成 Markdown，方便贴到聊天/邮件里。 */
   async function copyAsMarkdown() {
     if (!annotations.length) {
-      toast("还没有批注");
+      toast(t("toastNoAnnotations"));
       return;
     }
-    const lines = [`## 批注（${annotations.length}）`, ""];
+    const lines = [t("mdTitle", annotations.length), ""];
     annotations.forEach((anno, i) => {
       const quote = anchorKind(anno.anchor) === "element"
         ? elementLabel(anno.anchor)
         : `「${anchorQuote(anno.anchor)}」`;
-      const status = anno.status === "resolved" ? "已处理" : "未处理";
-      const meta = [anno.author || "未署名", formatTime(anno.createdAt), status].filter(Boolean).join(" · ");
+      const status = t(anno.status === "resolved" ? "mdResolved" : "mdOpen");
+      const meta = [anno.author || t("mdAnonymous"), formatTime(anno.createdAt), status].filter(Boolean).join(" · ");
       lines.push(`${i + 1}. **${quote}**`);
       lines.push(`   ${anno.body}`);
       lines.push(`   —— ${meta}`);
       for (const reply of Array.isArray(anno.replies) ? anno.replies : []) {
         lines.push(`   > ${reply.body}`);
-        lines.push(`   > —— ${reply.author || "未署名"} · ${formatTime(reply.createdAt)}`);
+        lines.push(`   > —— ${reply.author || t("mdAnonymous")} · ${formatTime(reply.createdAt)}`);
       }
       lines.push("");
     });
     const text = lines.join(String.fromCharCode(10));
     try {
       await navigator.clipboard.writeText(text);
-      toast("已复制到剪贴板");
+      toast(t("toastCopied"));
     } catch (err) {
       // 剪贴板权限被拒时退回「选中 + 复制」
       const ta = document.createElement("textarea");
@@ -929,9 +943,9 @@
       ta.select();
       try {
         document.execCommand("copy");
-        toast("已复制到剪贴板");
+        toast(t("toastCopied"));
       } catch (e) {
-        toast("复制失败，浏览器拒绝了剪贴板权限");
+        toast(t("toastCopyFailed"));
       }
       ta.remove();
     }
@@ -989,12 +1003,12 @@
 
     const editor = document.createElement("textarea");
     editor.className = "html-anno-editor html-anno-reply-editor";
-    editor.placeholder = "回复…（Ctrl+Enter 保存）";
+    editor.placeholder = t("editorReplyPlaceholder");
     const actions = document.createElement("div");
     actions.className = "html-anno-editor-actions";
     actions.innerHTML = `
-      <button type="button" class="html-anno-btn" data-act="cancel">取消</button>
-      <button type="button" class="html-anno-btn html-anno-btn--primary" data-act="ok">回复</button>
+      <button type="button" class="html-anno-btn" data-act="cancel">${t("btnCancel")}</button>
+      <button type="button" class="html-anno-btn html-anno-btn--primary" data-act="ok">${t("opReply")}</button>
     `;
     const box = card.querySelector(".html-anno-replies");
     box.appendChild(editor);
@@ -1046,21 +1060,21 @@
     const anno = annotations.find((a) => a.id === annoId);
     if (!anno) return;
     closePanel();
-    toast("请重新选中这段文字，选好后松手");
+    toast(t("toastPickText"));
 
     const onMouseUp = () => {
       document.removeEventListener("mouseup", onMouseUp, true);
       setTimeout(() => {
         const sel = window.getSelection();
         if (!sel || sel.rangeCount === 0 || sel.isCollapsed) {
-          toast("没选中文字，已取消");
+          toast(t("toastNoSelection"));
           openPanel();
           return;
         }
         const fresh = window.__htmlAnnoAnchor.buildAnchorFromSelection(sel);
         sel.removeAllRanges();
         if (!fresh) {
-          toast("这段文字不能加批注");
+          toast(t("toastTextNotAllowed"));
           openPanel();
           return;
         }
@@ -1071,7 +1085,7 @@
         syncDraft();
         reanchor();
         openPanel();
-        toast("已重新定位");
+        toast(t("toastRelocated"));
       }, 60);
     };
     document.addEventListener("mouseup", onMouseUp, true);
@@ -1123,7 +1137,7 @@
       return;
     }
     if (!mark || !mark.range) {
-      toast("这条批注在正文里找不到位置了");
+      toast(t("toastAnchorLost"));
       return;
     }
 
@@ -1256,7 +1270,7 @@
       ensureHoverBox();
       document.addEventListener("mousemove", onPickMove, true);
       document.addEventListener("click", onPickClick, true);
-      toast("点选页面上的元素给它加批注，再点「拾取」取消");
+      toast(t("toastPickMode"));
     } else {
       stopPicking();
     }
@@ -1343,7 +1357,7 @@
     const anchor = window.__htmlAnnoElement.buildAnchor(el);
     pickTargetEl = el;
     if (!anchor) {
-      toast("这个元素不能加批注");
+      toast(t("toastElementNotAllowed"));
       return;
     }
     toggleElementPicker();   // 退出拾取
@@ -1438,10 +1452,10 @@
 
   /** 四种颜色：黄（一般）、红（必须改）、绿（已确认）、蓝（疑问） */
   const ANNO_COLORS = [
-    { key: "yellow", label: "一般" },
-    { key: "red", label: "必须改" },
-    { key: "green", label: "已确认" },
-    { key: "blue", label: "疑问" },
+    { key: "yellow", labelKey: "colorYellow" },
+    { key: "red", labelKey: "colorRed" },
+    { key: "green", labelKey: "colorGreen" },
+    { key: "blue", labelKey: "colorBlue" },
   ];
   const COLOR_KEY = "html-anno-color";
   let pendingColor = readColor();
@@ -1490,7 +1504,7 @@
 
   function startNewAnnotation() {
     if (picking) {
-      toast("正在拾取元素，先点「拾取」退出");
+      toast(t("toastPicking"));
       return;
     }
     // 选完文字后点工具条，浏览器已经把选区清掉了，
@@ -1499,7 +1513,7 @@
       ? pendingSelection.cloneRange()
       : (window.getSelection().rangeCount ? window.getSelection().getRangeAt(0).cloneRange() : null);
     if (!range || range.collapsed) {
-      toast("请先选中一段文字");
+      toast(t("toastSelectFirst"));
       return;
     }
 
@@ -1512,7 +1526,7 @@
     pendingSelection = null;
 
     if (!anchor) {
-      toast("只能给正文文字加批注");
+      toast(t("toastBodyOnly"));
       return;
     }
 
@@ -1574,16 +1588,16 @@
     card.className = "html-anno-card html-anno-card--active";
     card.innerHTML = `
       <div class="html-anno-quote"></div>
-      <textarea class="html-anno-editor" placeholder="写点什么…（Ctrl+Enter 保存）"></textarea>
+      <textarea class="html-anno-editor" placeholder="${t('editorNewPlaceholder')}"></textarea>
       <div class="html-anno-colors">
         ${ANNO_COLORS.map((c) => `
           <button type="button" class="html-anno-color${c.key === pendingColor ? " html-anno-color--on" : ""}"
-                  data-color="${c.key}" title="${c.label}"></button>
+                  data-color="${c.key}" title="${t(c.labelKey)}"></button>
         `).join("")}
       </div>
       <div class="html-anno-editor-actions">
-        <button type="button" class="html-anno-btn" data-act="cancel">取消</button>
-        <button type="button" class="html-anno-btn html-anno-btn--primary" data-act="ok">确定</button>
+        <button type="button" class="html-anno-btn" data-act="cancel">${t("btnCancel")}</button>
+        <button type="button" class="html-anno-btn html-anno-btn--primary" data-act="ok">${t("btnConfirm")}</button>
       </div>
     `;
     for (const btn of Array.from(card.querySelectorAll(".html-anno-color"))) {
@@ -1642,7 +1656,7 @@
       rebaseAnchors();
       hasDraft = true;
       syncDraft();
-      toast("已添加，点右上角「保存到文件」写回 HTML");
+      toast(t("toastAdded"));
     };
 
     card.querySelector('[data-act="ok"]').addEventListener("click", submit);
@@ -1861,7 +1875,7 @@
     reanchor();
     hasDraft = annotations.length > 0;
     syncDraft();
-    toast("已删除，记得保存到文件");
+    toast(t("toastDeleted"));
   }
 
   /* ---------------------------------------------------------------- 保存 */

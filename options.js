@@ -25,10 +25,11 @@
       const text = document.createElement("div");
       const name = document.createElement("div");
       name.className = "opt-name";
-      name.textContent = scope.label;
+      const copy = api.scopeText(scope);
+      name.textContent = copy.label;
       const desc = document.createElement("div");
       desc.className = "opt-desc";
-      desc.textContent = scope.desc;
+      desc.textContent = copy.desc;
       text.appendChild(name);
       text.appendChild(desc);
 

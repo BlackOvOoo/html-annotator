@@ -1,0 +1,376 @@
+{
+  "extName": {
+    "message": "HTML 批注",
+    "description": "Extension name shown in the toolbar and on chrome://extensions"
+  },
+  "extDescription": {
+    "message": "给 HTML 文档加批注，批注直接写进文件本身，发给别人打开就能看到，不用装插件。",
+    "description": "Extension description shown on chrome://extensions"
+  },
+  "actionTitle": {
+    "message": "HTML 批注",
+    "description": "Tooltip of the toolbar icon"
+  },
+  "handleLabel": {
+    "message": "批注",
+    "description": "Text on the vertical handle pinned to the page edge when the sidebar is collapsed"
+  },
+  "handleTitle": {
+    "message": "打开批注（Alt+Shift+A）",
+    "description": "Tooltip of the vertical handle"
+  },
+  "panelTitleCount": {
+    "message": "批注（$COUNT$）",
+    "description": "Sidebar title including the total number of annotations",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "panelTitleFiltered": {
+    "message": "批注（$SHOWN$/$TOTAL$）",
+    "description": "Sidebar title when a filter hides some annotations",
+    "placeholders": {
+      "shown": {
+        "content": "$1",
+        "example": "2"
+      },
+      "total": {
+        "content": "$2",
+        "example": "5"
+      }
+    }
+  },
+  "btnPick": {
+    "message": "拾取",
+    "description": "Button that starts element picking"
+  },
+  "btnPickTitle": {
+    "message": "点选页面元素加批注",
+    "description": "Tooltip of the pick button"
+  },
+  "btnSave": {
+    "message": "保存到文件",
+    "description": "Button that writes annotations back into the HTML file"
+  },
+  "btnSaveDirty": {
+    "message": "保存到文件 •",
+    "description": "Save button label when there are unsaved changes"
+  },
+  "btnSaveDirtyTitle": {
+    "message": "有未保存的批注，点这里写回 HTML",
+    "description": "Tooltip of the save button when dirty"
+  },
+  "btnClose": {
+    "message": "收起",
+    "description": "Button that collapses the sidebar"
+  },
+  "authorLabel": {
+    "message": "署名",
+    "description": "Label of the author name input"
+  },
+  "authorPlaceholder": {
+    "message": "留空则不署名",
+    "description": "Placeholder of the author name input"
+  },
+  "filterAll": {
+    "message": "全部",
+    "description": "Filter: show all annotations"
+  },
+  "filterOpen": {
+    "message": "未处理",
+    "description": "Filter: show open annotations only"
+  },
+  "filterResolved": {
+    "message": "已处理",
+    "description": "Filter: show resolved annotations only"
+  },
+  "btnCopy": {
+    "message": "复制",
+    "description": "Button that copies all annotations as Markdown"
+  },
+  "btnCopyTitle": {
+    "message": "把全部批注复制成 Markdown",
+    "description": "Tooltip of the copy button"
+  },
+  "emptyHint": {
+    "message": "选中正文文字后点「批注」即可添加一条批注",
+    "description": "Hint shown when there are no annotations at all"
+  },
+  "emptyOpen": {
+    "message": "没有未处理的批注",
+    "description": "Empty state under the open filter"
+  },
+  "emptyResolved": {
+    "message": "没有已处理的批注",
+    "description": "Empty state under the resolved filter"
+  },
+  "listError": {
+    "message": "侧栏渲染出错：$MESSAGE$",
+    "description": "Shown when rendering the annotation list throws",
+    "placeholders": {
+      "message": {
+        "content": "$1",
+        "example": "TypeError: ..."
+      }
+    }
+  },
+  "tagStale": {
+    "message": "定位失败",
+    "description": "Badge on an annotation whose anchor can no longer be found"
+  },
+  "tagFuzzy": {
+    "message": "位置可能不准",
+    "description": "Badge on an annotation that was matched fuzzily"
+  },
+  "opLocate": {
+    "message": "重新定位",
+    "description": "Button that lets the user point at a new anchor"
+  },
+  "opLocateTitle": {
+    "message": "手动指定位置",
+    "description": "Tooltip of the relocate button"
+  },
+  "opReply": {
+    "message": "回复",
+    "description": "Button that opens the reply editor"
+  },
+  "opReplyTitle": {
+    "message": "回复",
+    "description": "Tooltip of the reply button"
+  },
+  "opResolve": {
+    "message": "已处理",
+    "description": "Button that marks an annotation as resolved"
+  },
+  "opReopen": {
+    "message": "重开",
+    "description": "Button that reopens a resolved annotation"
+  },
+  "opResolveTitle": {
+    "message": "切换处理状态",
+    "description": "Tooltip of the resolve/reopen button"
+  },
+  "opEdit": {
+    "message": "编辑",
+    "description": "Button that edits an annotation in place"
+  },
+  "opEditTitle": {
+    "message": "编辑",
+    "description": "Tooltip of the edit button"
+  },
+  "opDelete": {
+    "message": "删除",
+    "description": "Button that deletes an annotation"
+  },
+  "opDeleteTitle": {
+    "message": "删除",
+    "description": "Tooltip of the delete button"
+  },
+  "editorNewPlaceholder": {
+    "message": "写点什么…（Ctrl+Enter 保存）",
+    "description": "Placeholder of the new-annotation editor"
+  },
+  "editorReplyPlaceholder": {
+    "message": "回复…（Ctrl+Enter 保存）",
+    "description": "Placeholder of the reply editor"
+  },
+  "btnCancel": {
+    "message": "取消",
+    "description": "Generic cancel button"
+  },
+  "btnConfirm": {
+    "message": "确定",
+    "description": "Generic confirm button"
+  },
+  "colorYellow": {
+    "message": "一般",
+    "description": "Color label: general note"
+  },
+  "colorRed": {
+    "message": "必须改",
+    "description": "Color label: must fix"
+  },
+  "colorGreen": {
+    "message": "已确认",
+    "description": "Color label: confirmed"
+  },
+  "colorBlue": {
+    "message": "疑问",
+    "description": "Color label: question"
+  },
+  "toastPicking": {
+    "message": "正在拾取元素，先点「拾取」退出",
+    "description": "Toast shown when the user starts a text annotation while element picking is active"
+  },
+  "toastTextNotAllowed": {
+    "message": "这段文字不能加批注",
+    "description": "Toast shown when the selection cannot be anchored"
+  },
+  "toastRelocated": {
+    "message": "已重新定位",
+    "description": "Toast shown after a successful manual relocate"
+  },
+  "toastAnchorLost": {
+    "message": "这条批注在正文里找不到位置了",
+    "description": "Toast shown when the anchor is gone"
+  },
+  "toastElementNotAllowed": {
+    "message": "这个元素不能加批注",
+    "description": "Toast shown when the picked element cannot be annotated"
+  },
+  "toastDeleted": {
+    "message": "已删除，记得保存到文件",
+    "description": "Toast shown after deleting an annotation"
+  },
+  "toastNoAnnotations": {
+    "message": "还没有批注",
+    "description": "Toast shown when copying with no annotations"
+  },
+  "toastCopied": {
+    "message": "已复制到剪贴板",
+    "description": "Toast shown after copying as Markdown"
+  },
+  "toastCopyFailed": {
+    "message": "复制失败，请手动选择内容",
+    "description": "Toast shown when the clipboard write fails"
+  },
+  "toastDraftRestored": {
+    "message": "已恢复未保存的批注",
+    "description": "Informational toast shown when a draft was restored"
+  },
+  "mdTitle": {
+    "message": "## 批注（$COUNT$）",
+    "description": "Heading of the Markdown export; this text lands in the user's document",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "3"
+      }
+    }
+  },
+  "mdResolved": {
+    "message": "已处理",
+    "description": "Status label used in the Markdown export"
+  },
+  "mdOpen": {
+    "message": "未处理",
+    "description": "Status label used in the Markdown export"
+  },
+  "mdAnonymous": {
+    "message": "未署名",
+    "description": "Author placeholder used in the Markdown export"
+  },
+  "popupScopeTitle": {
+    "message": "批注生效范围",
+    "description": "Title of the toolbar popup"
+  },
+  "popupScopeHint": {
+    "message": "关闭的页面不会出现批注把手，也不会读取或改写任何内容。",
+    "description": "Subtitle of the toolbar popup"
+  },
+  "scopeAll": {
+    "message": "所有网页",
+    "description": "Scope option: all pages"
+  },
+  "scopeAllDesc": {
+    "message": "本地 HTML、http、https 页面都能批注",
+    "description": "Description of the all-pages scope"
+  },
+  "scopeLocal": {
+    "message": "仅本地文件",
+    "description": "Scope option: local files only"
+  },
+  "scopeLocalDesc": {
+    "message": "只对 file:// 打开的 HTML 生效",
+    "description": "Description of the local-only scope"
+  },
+  "scopeWeb": {
+    "message": "仅网络地址",
+    "description": "Scope option: web addresses only"
+  },
+  "scopeWebDesc": {
+    "message": "只对 http / https 页面生效",
+    "description": "Description of the web-only scope"
+  },
+  "popupCurrent": {
+    "message": "当前页面：$PAGE$",
+    "description": "Label above the current-tab status line",
+    "placeholders": {
+      "page": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "popupEnabled": {
+    "message": "可批注",
+    "description": "Status suffix: this page can be annotated"
+  },
+  "popupDisabled": {
+    "message": "已关闭",
+    "description": "Status suffix: annotation is disabled here"
+  },
+  "popupLocalFile": {
+    "message": "本地文件",
+    "description": "Shown instead of a hostname for file:// pages"
+  },
+  "btnOptions": {
+    "message": "更多设置",
+    "description": "Button that opens the full options page"
+  },
+  "statusSaved": {
+    "message": "已保存",
+    "description": "Transient confirmation after changing a setting"
+  },
+  "optionsTitle": {
+    "message": "HTML 批注 · 设置",
+    "description": "Title of the options page"
+  },
+  "optionsHeading": {
+    "message": "批注生效范围",
+    "description": "Heading of the options page"
+  },
+  "optionsHint": {
+    "message": "决定插件在哪些页面上启用。关闭的页面不会出现批注把手，也不会读取或改写任何内容。",
+    "description": "Intro text of the options page"
+  },
+  "optionsNote": {
+    "message": "批注内容保存在 HTML 文件里，不是浏览器本地存储。设置只是控制插件是否在页面上出现，不影响已经写进文件的批注——别人打开文件照样能看到。",
+    "description": "Explanatory note at the bottom of the options page"
+  },
+  "toastPickText": {
+    "message": "请重新选中这段文字，选好后松手",
+    "description": "Toast shown when relocating — asks the user to select the target text again"
+  },
+  "toastNoSelection": {
+    "message": "没选中文字，已取消",
+    "description": "Toast shown when a selection was expected but nothing was selected"
+  },
+  "toastPickMode": {
+    "message": "点选页面上的元素给它加批注，再点「拾取」取消",
+    "description": "Toast shown when element picking mode starts"
+  },
+  "toastSelectFirst": {
+    "message": "请先选中一段文字",
+    "description": "Toast shown when the user annotates without selecting anything"
+  },
+  "toastBodyOnly": {
+    "message": "只能给正文文字加批注",
+    "description": "Toast shown when the selection is not body text"
+  },
+  "toastAdded": {
+    "message": "已添加，点右上角「保存到文件」写回 HTML",
+    "description": "Toast shown after adding an annotation"
+  },
+  "popupCurrentLabel": {
+    "message": "当前页面：",
+    "description": "Label before the current page status in the popup"
+  },
+  "popupScopeHeading": {
+    "message": "批注生效范围",
+    "description": "Heading of the toolbar popup"
+  }
+}

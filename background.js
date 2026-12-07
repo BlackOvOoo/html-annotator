@@ -6,7 +6,7 @@
  * 每次设置变化都会重新算一遍，并把已经打开的标签页同步过来。
  */
 const SETTINGS_KEY = "html-anno-settings";
-const CONTENT_SCRIPTS = ["anchor.js", "element.js", "save-file.js", "content.js"];
+const CONTENT_SCRIPTS = ["i18n.js", "anchor.js", "element.js", "save-file.js", "content.js"];
 const CONTENT_CSS = ["content.css"];
 
 /** 这些页面浏览器禁止注入，跳过去，也不需要清理。 */

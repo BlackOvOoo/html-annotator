@@ -15,7 +15,7 @@ a dozen lines of inline script, zero external dependencies
 Send the file to a colleague. Double-click. Done.
 ```
 
-> The extension UI is in Chinese for now. The annotations it writes into your files are readable by anyone.
+> The interface follows your browser language (Chinese and English are built in).
 
 ## Why
 
@@ -38,6 +38,8 @@ The saved file opened **without the extension** installed — highlights and sid
 Four color codes: yellow (general), red (must fix), green (confirmed), blue (question).
 
 ![Colors](docs/colors.png)
+
+> The screenshots were captured with a Chinese browser UI. The extension itself is fully localized — install it on an English Chrome and the interface follows your browser language.
 
 ## Install
 
@@ -160,6 +162,8 @@ Annotations that cannot be located at all are marked in red as "text changed, an
 | `content.js` | Selection, sidebar, highlights, navigation, saving |
 | `content.css` | All styles, namespaced with a `html-anno-` prefix |
 | `background.js` | Icon click → forward to the page |
+| `i18n.js` | `chrome.i18n` wrapper: `t(key)` helper and the `data-i18n` DOM pass |
+| `_locales/` | `zh_CN` and `en` message catalogs |
 | `settings.js` | Scope setting shared by popup, options page, and content script |
 | `popup.*` / `options.*` | Scope picker and full settings page |
 | `make_icons.py` | Regenerate icons |
@@ -188,7 +192,6 @@ The core difference is **single file, zero dependencies, works offline**: the sa
 - [ ] Export annotations to Word review format (`w:commentRangeStart`)
 - [ ] Side-by-side comparison of two rounds of annotations
 - [ ] Annotations inside iframes
-- [ ] English UI
 
 ## Development
 

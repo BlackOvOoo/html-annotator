@@ -2,7 +2,7 @@
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
-    <title>HTML 批注 · 设置</title>
+    <title data-i18n="popupScopeTitle">HTML 批注</title>
     <style>
       :root {
         color-scheme: light;
@@ -97,19 +97,20 @@
     </style>
   </head>
   <body>
-    <h1>批注生效范围</h1>
-    <p class="hint">关闭的页面不会出现批注把手，也不会读取或改写任何内容。</p>
+    <h1 data-i18n="popupScopeHeading">批注生效范围</h1>
+    <p class="hint" data-i18n="popupScopeHint"></p>
 
     <div class="group" id="group"></div>
 
-    <div class="status">当前页面：<b id="current">—</b></div>
+    <div class="status"><span data-i18n="popupCurrentLabel"></span><b id="current">—</b></div>
 
     <div class="actions">
-      <button type="button" id="options">更多设置</button>
-      <span class="saved" id="saved">已保存</span>
+      <button type="button" id="options" data-i18n="btnOptions"></button>
+      <span class="saved" id="saved" data-i18n="statusSaved"></span>
     </div>
 
+    <script src="i18n.js?v=2"></script>
     <script src="settings.js"></script>
-    <script src="popup.js"></script>
+    <script src="popup.js?v=2"></script>
   </body>
 </html>
