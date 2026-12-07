@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "HTML 批注",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "description": "给 HTML 文档加批注，批注直接写进文件，发给别人打开就能看到，不用装插件。",
   "permissions": [
     "storage",
